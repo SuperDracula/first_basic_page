@@ -16,4 +16,4 @@ COPY --from=build /root/.m2/repository/org/postgresql/postgresql/*/*.jar /usr/lo
 COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/ROOT.war
 
 EXPOSE 8080
-CMD ["catalina.sh", "run"]
+CMD ["sh", "-c", "export CATALINA_OPTS=\"$CATALINA_OPTS -DDB_URL=$DB_URL -DDB_USER=$DB_USER -DDB_PASSWORD=$DB_PASSWORD\" && catalina.sh run"]
