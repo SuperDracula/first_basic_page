@@ -1,22 +1,36 @@
 package business;
 
 import java.io.Serializable;
+import javax.persistence.*;
 
+@Entity
+@Table(name = "users")
 public class User implements Serializable {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long userId;
     private String firstName;
     private String lastName;
     private String email;
 
     public User() {
-        firstName = "";
-        lastName = "";
-        email = "";
+        this.firstName = "";
+        this.lastName = "";
+        this.email = "";
     }
 
-    public User(String firstName, String lastName, String email) {
-        this.firstName = firstName;
+    public User(String firstname, String lastName, String email) {
+        this.firstName = firstname;
         this.lastName = lastName;
         this.email = email;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 
     public String getFirstName() {
