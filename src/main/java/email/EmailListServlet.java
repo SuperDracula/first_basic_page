@@ -8,6 +8,7 @@ import javax.mail.MessagingException;
 import business.User;
 import data.UserDB;
 import utils.MailUtilGmail;
+import utils.MailUtilApi;
 
 public class EmailListServlet extends HttpServlet  {
 
@@ -43,8 +44,7 @@ public class EmailListServlet extends HttpServlet  {
                 message = "This email address already exists.<br>" +
                         "Please enter another email address.";
                 url = "/index.jsp";
-            }
-            else {
+            } else {
                 message = "";
                 url = "/thanks.jsp";
                 UserDB.insert(user);
@@ -66,8 +66,9 @@ public class EmailListServlet extends HttpServlet  {
                     + "Mike Murach & Associates";
             boolean bodyIsHTML = false;
             try {
-                MailUtilGmail.sendMail(to, from, subject, body,
-                        bodyIsHTML);
+                MailUtilApi.sendMail(to, subject, body);
+//                MailUtilGmail.sendMail(to, from, subject, body,
+//                        bodyIsHTML);
             } catch (MessagingException e) {
                 String errorMessage
                         = "ERROR: Unable to send email. "
@@ -84,8 +85,11 @@ public class EmailListServlet extends HttpServlet  {
                                 + "FROM: " + from + "\n"
                                 + "SUBJECT: " + subject + "\n\n"
                                 + body + "\n\n");
+
+                request.setAttribute("message", message);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
             }
-            request.setAttribute("message", message);
         }
 
         // forward request and response objects to specified URL
