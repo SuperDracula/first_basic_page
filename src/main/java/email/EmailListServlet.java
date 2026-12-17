@@ -66,9 +66,8 @@ public class EmailListServlet extends HttpServlet  {
                     + "Mike Murach & Associates";
             boolean bodyIsHTML = false;
             try {
-                MailUtilApi.sendMail(to, subject, body);
-//                MailUtilGmail.sendMail(to, from, subject, body,
-//                        bodyIsHTML);
+                MailUtilGmail.sendMail(to, from, subject, body,
+                        bodyIsHTML);
             } catch (MessagingException e) {
                 String errorMessage
                         = "ERROR: Unable to send email. "
